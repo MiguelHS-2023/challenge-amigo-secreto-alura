@@ -22,3 +22,13 @@ function actualizarListaAmigos() {
         mostrarAmigo.appendChild(elemento);
     }
 }
+
+function sortearAmigo() {
+    if (listaAmigos == "") {
+        alert("La lista está vacía");
+        return;
+    }else{
+        let indiceSorteo = Math.floor(Math.random() * listaAmigos.length);
+        document.getElementById('resultado').innerHTML = `El amigo sorteado es ${listaAmigos[indiceSorteo]}`;
+    }
+}

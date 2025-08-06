@@ -8,8 +8,17 @@ function agregarAmigo() {
         return;
     }else{
         listaAmigos.push(nombreAmigo);
-        let mostrarAmigo = document.getElementById('listaAmigos');
-        mostrarAmigo.innerHTML = listaAmigos;
         document.getElementById('amigo').value = "";
+        actualizarListaAmigos();
+    }
+}
+
+function actualizarListaAmigos() {
+    let mostrarAmigo = document.getElementById('listaAmigos');
+    mostrarAmigo.innerHTML = "";
+    for (const amigo of listaAmigos) {
+        let elemento = document.createElement('li');
+        elemento.textContent = amigo;
+        mostrarAmigo.appendChild(elemento);
     }
 }
